@@ -41,3 +41,7 @@ After the ratchets and the gate-verdict test the gate runs every `content/metada
 
 ## UX surface
 - design spec applies: no        # no web app: a workshop slide deck (content/tips/), Streamlit demos and exercises, not a FastAPI + static-PWA UI
+
+## Naming
+
+Before naming anything, read the fleet glossary (`docs/fleet-glossary.md`) and this repo's `GLOSSARY.md`. The glossary ratchet (`scripts/glossary_ratchet.py`) in the gate fails a new use of a word either lists under _Avoid_.

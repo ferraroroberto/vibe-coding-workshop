@@ -113,6 +113,7 @@ $stages = @(
     @{ Name = "conventions ratchet"; Script = "scripts/conventions_ratchet.py" },
     @{ Name = "runtime write ratchet"; Script = "scripts/runtime_write_ratchet.py" },
     @{ Name = "request budget ratchet"; Script = "scripts/request_budget_ratchet.py" },
+    @{ Name = "glossary ratchet"; Script = "scripts/glossary_ratchet.py" },
     @{ Name = "gate verdict test";   Script = "scripts/test_gate_result.py" }
 )
 
