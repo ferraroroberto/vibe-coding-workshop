@@ -21,7 +21,7 @@ vibe-coding-workshop/
 │   │   ├── data/         # data loader for the demos
 │   │   └── scripts/      # mock-data generator
 │   └── metadata/         # standalone Streamlit survey dashboard with its own README
-├── scripts/          # build and facilitator tooling, run from the repo root; also the vendored structure, instruction, doc-refs, dead-code, static, docs, comment and conventions ratchets and the gate
+├── scripts/          # build and facilitator tooling, run from the repo root; also the vendored structure, instruction, doc-refs, dead-code, static, docs, comment, conventions and personal-data ratchets and the gate
 ├── docs/             # this file, architecture.mmd and candidate-selection-state.md
 └── .github/agents/   # a commit-and-push agent prompt
 ```

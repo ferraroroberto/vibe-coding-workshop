@@ -233,3 +233,14 @@ server_paths  = ["scripts/**", "content/**"]
 [glossary_ratchet]
 enabled  = true
 baseline = ".ratchets/glossary.json"
+
+# [personal_data_ratchet] -- scripts/personal_data_ratchet.py counts personal data (user paths,
+# email addresses, the owner's handle and the words of a machine-local term list) per tracked
+# file and rule, and fails when a count rises above .ratchets/personal-data.json. Findings are
+# recorded as found and may only shrink. LICENSE is excluded: the MIT licence keeps the owner's
+# name and does not reach a team repo. Exit 3 (a rule with no term list to read) fails the gate.
+# Procedure: project-scaffolding docs/personal-data-ratchet.md.
+[personal_data_ratchet]
+enabled  = true
+baseline = ".ratchets/personal-data.json"
+exclude  = ["LICENSE"]
