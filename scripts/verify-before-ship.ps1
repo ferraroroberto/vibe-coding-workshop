@@ -4,7 +4,7 @@
     Pre-ship verification gate for vibe-coding-workshop.
 
 .DESCRIPTION
-    The gate is eleven ratchets, the metadata unit tests and exercise validation. The structure ratchet,
+    The gate is thirteen ratchets, the metadata unit tests and exercise validation. The structure ratchet,
     scripts/structure_ratchet.py, fails when a new file passes 1,000 lines, a new
     function 100 lines or a flat directory 40 modules, and when a baselined
     offender grows past its size in .structure-ratchet-baseline.json. The
@@ -33,7 +33,9 @@
     a poll under 2 s, an undeclared fast server loop, a submit to the shared default pool or a web
     app without the timing middleware is new beyond .request-budget-ratchet-baseline.json. The
     personal data ratchet, scripts/personal_data_ratchet.py, fails when a tracked file's count of
-    personal-data hits rises above .ratchets/personal-data.json. The
+    personal-data hits rises above .ratchets/personal-data.json. The start here ratchet,
+    scripts/start_here_ratchet.py, fails when docs/start-here.md or docs/quick-reference.md is
+    missing or holds template text, or the README does not link the start page. The
     metadata test stage runs every
     content/metadata/test_*.py module by discovery (the dashboard's candidate_status state
     machine and its Phase 2 sync), so a new test module is gated with no list to edit.
@@ -117,6 +119,7 @@ $stages = @(
     @{ Name = "request budget ratchet"; Script = "scripts/request_budget_ratchet.py" },
     @{ Name = "glossary ratchet"; Script = "scripts/glossary_ratchet.py" },
     @{ Name = "personal data ratchet"; Script = "scripts/personal_data_ratchet.py" },
+    @{ Name = "start here ratchet"; Script = "scripts/start_here_ratchet.py" },
     @{ Name = "gate verdict test";   Script = "scripts/test_gate_result.py" }
 )
 

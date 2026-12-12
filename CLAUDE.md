@@ -39,6 +39,7 @@ After the ratchets and the gate-verdict test the gate runs every `content/metada
 - `[runtime_write_ratchet]`: `docs/runtime-write-ratchet.md`. The exercises' setup and solution scripts and the demo's mock-data generator write beside their code by design (the gitignored `data/` folders), each call carrying a reasoned `# runtime-write-exempt:` marker.
 - `[request_budget_ratchet]`: `docs/request-budget-ratchet.md`. It scans `content/` for browser code and `scripts/` plus `content/` for Python; the repo serves no HTTP, so `scan-per-request` is off.
 - `[personal_data_ratchet]`: `docs/personal-data-ratchet.md`. `LICENSE` is excluded.
+- `[start_here_ratchet]`: `docs/start-here-ratchet.md`. The pages it checks are `docs/start-here.md` and `docs/quick-reference.md`.
 - `[glossary_ratchet]`: `docs/glossary-ratchet.md`.
 ## UX surface
 - design spec applies: no        # no web app: a workshop slide deck (content/tips/), Streamlit demos and exercises, not a FastAPI + static-PWA UI

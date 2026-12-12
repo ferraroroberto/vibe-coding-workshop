@@ -22,7 +22,7 @@ vibe-coding-workshop/
 │   │   └── scripts/      # mock-data generator
 │   └── metadata/         # standalone Streamlit survey dashboard with its own README
 ├── scripts/          # build and facilitator tooling, run from the repo root; also the vendored structure, instruction, doc-refs, dead-code, static, docs, comment, conventions and personal-data ratchets and the gate
-├── docs/             # this file, architecture.mmd and candidate-selection-state.md
+├── docs/             # start-here.md and quick-reference.md (install and how it works), this file, architecture.mmd and candidate-selection-state.md
 └── .github/agents/   # a commit-and-push agent prompt
 ```
 

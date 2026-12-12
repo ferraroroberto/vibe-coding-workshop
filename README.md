@@ -16,34 +16,7 @@ A hands-on workshop for learning data manipulation, automation, and visualizatio
 
 ## Quick Start
 
-1. Clone and enter the repo:
-   ```bash
-   git clone <repository-url>
-   cd vibe-coding-workshop
-   ```
-
-2. Create a virtual environment and install dependencies:
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\python.exe -m pip install -r requirements.txt   # Windows
-   # ./.venv/bin/python -m pip install -r requirements.txt       # macOS/Linux
-   ```
-
-3. Run a presentation: open `content/slideshow/slideshow.html` (workshop exercises) or `content/tips/index.html` (Vibe Coding Tips & Tricks) in a browser (no server needed). Use arrow keys to navigate the tips slides.
-
-4. (Optional) Test the environment:
-   ```bash
-   .venv\Scripts\python.exe scripts\test_libraries.py   # Windows
-   # ./.venv/bin/python scripts/test_libraries.py       # macOS/Linux
-   ```
-
-5. (Optional) Run the Streamlit demo:
-   ```bash
-   cd content/streamlit_demo
-   ..\..\.venv\Scripts\python.exe -m streamlit run main_menu.py   # Windows
-   # ../../.venv/bin/python -m streamlit run main_menu.py      # macOS/Linux
-   ```
-   Or on Windows, double-click `content/streamlit_demo/run_app.bat`.
+Install and run it in numbered steps, each with a success check: [docs/start-here.md](docs/start-here.md). How the pieces fit, the ports, where state lives and what to restart: [docs/quick-reference.md](docs/quick-reference.md).
 
 ## Project Structure
 
