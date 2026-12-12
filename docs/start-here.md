@@ -6,7 +6,7 @@ The slide decks are plain HTML files and need no install; only the exercises and
 
 ## 1. Check the prerequisites
 
-You need Windows 10 or 11, `git`, and Python 3.11 or newer. The pinned packages in `requirements.txt` were last tested with Python 3.14. The static ratchet in the ship gate also needs Node (`npx`) and `ruff`; skip those unless you plan to run the gate.
+You need Windows 10 or 11, `git`, and Python 3.11 or newer. The pinned packages in `requirements.txt` were last tested with Python 3.14. The static ratchet in the Gate also needs Node (`npx`) and `ruff`; skip those unless you plan to run the gate.
 
 ```powershell
 git --version
