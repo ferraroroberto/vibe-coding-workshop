@@ -35,7 +35,9 @@
     personal data ratchet, scripts/personal_data_ratchet.py, fails when a tracked file's count of
     personal-data hits rises above .ratchets/personal-data.json. The start here ratchet,
     scripts/start_here_ratchet.py, fails when docs/start-here.md or docs/quick-reference.md is
-    missing or holds template text, or the README does not link the start page. The
+    missing or holds template text, or the README does not link the start page. The security
+    ratchet, scripts/security_ratchet.py, fails on a new High scanner finding, or a new finding
+    in a touched file, beyond .ratchets/security.json. The
     metadata test stage runs every
     content/metadata/test_*.py module by discovery (the dashboard's candidate_status state
     machine and its Phase 2 sync), so a new test module is gated with no list to edit.
@@ -120,6 +122,7 @@ $stages = @(
     @{ Name = "glossary ratchet"; Script = "scripts/glossary_ratchet.py" },
     @{ Name = "personal data ratchet"; Script = "scripts/personal_data_ratchet.py" },
     @{ Name = "start here ratchet"; Script = "scripts/start_here_ratchet.py" },
+    @{ Name = "security ratchet"; Script = "scripts/security_ratchet.py" },
     @{ Name = "gate verdict test";   Script = "scripts/test_gate_result.py" }
 )
 
