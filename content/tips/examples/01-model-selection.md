@@ -14,9 +14,11 @@ Choose the right LLM for the complexity of the task. Bigger is not always better
 
 | Task Complexity | Recommended Model | Cost Multiplier |
 |---|---|---|
-| Architecture design, large refactors, long context | Gemini 4 / Claude Sonnet 5.5 | 1× |
+| Architecture design, large refactors, long context | Gemini 4 / Claude Sonnet 5.6 | 1× |
 | Feature implementation, debugging sessions | Grok Fast | 0.25× |
 | Small edits, renames, quick fixes | Claude Haiku 5.5 | Low |
+
+For the hardest agentic work, such as large-scale refactoring, Anthropic [suggests starting with Claude Opus 5.6](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model); Claude Sonnet 5.6 suits well-scoped coding.
 
 ## Example Prompt
 
