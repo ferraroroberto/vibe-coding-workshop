@@ -20,7 +20,7 @@ Not all models are created equal. Using the wrong model for the wrong task costs
 
 | Complexity | Model | Multiplier | Use Case |
 |---|---|---|---|
-| Complex | Gemini 4 / Claude Sonnet 5.5 | 1× | Architecture, large refactors, long context |
+| Complex | Gemini 4 / Claude Sonnet 5.6 | 1× | Architecture, large refactors, long context |
 | Medium | Grok Fast | 0.25× | Moderate features, debugging sessions |
 | Small | Claude Haiku 5.5 | Low | Quick edits, renaming, small fixes |
 
@@ -29,11 +29,12 @@ Not all models are created equal. Using the wrong model for the wrong task costs
 - Start complex planning with a reasoning model (Gemini / Sonnet).
 - Switch to a cheaper model once the architecture is decided.
 - Never use an expensive model for a one-line fix.
+- For the hardest agentic work, such as large-scale refactoring, Anthropic [suggests starting with Claude Opus 5.6](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model); Claude Sonnet 5.6 suits well-scoped coding.
 
 ### Example Prompt
 
 ```
-Use Claude Sonnet 5.5 to design the ETL pipeline architecture.
+Use Claude Sonnet 5.6 to design the ETL pipeline architecture.
 Once approved, switch to Claude Haiku 5.5 to implement individual functions.
 ```
 
