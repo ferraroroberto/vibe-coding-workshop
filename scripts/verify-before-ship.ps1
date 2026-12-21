@@ -5,38 +5,38 @@
 
 .DESCRIPTION
     The gate is thirteen ratchets, the metadata unit tests and exercise validation. The structure ratchet,
-    scripts/structure_ratchet.py, fails when a new file passes 1,000 lines, a new
+    fleet_ratchets.structure_ratchet, fails when a new file passes 1,000 lines, a new
     function 100 lines or a flat directory 40 modules, and when a baselined
     offender grows past its size in .structure-ratchet-baseline.json. The
-    instruction ratchet, scripts/instruction_ratchet.py, fails when a rule-hit count
+    instruction ratchet, fleet_ratchets.instruction_ratchet, fails when a rule-hit count
     in CLAUDE.md or AGENTS.md rises above .instruction-ratchet-baseline.json or a
-    file passes its size cap. The doc-refs ratchet, scripts/doc_refs_ratchet.py, fails
+    file passes its size cap. The doc-refs ratchet, fleet_ratchets.doc_refs_ratchet, fails
     when README.md, CLAUDE.md or docs/ names a path, module, link or port that does not
     exist beyond .doc-refs-ratchet-baseline.json. The dead-code ratchet,
-    scripts/dead_code_ratchet.py, fails when a new Python function, class or method
+    fleet_ratchets.dead_code_ratchet, fails when a new Python function, class or method
     appears that nothing in the repo refers to, beyond .dead-code-ratchet-baseline.json.
-    The static ratchet, scripts/static_ratchet.py, fails on a new duplicated block (jscpd
+    The static ratchet, fleet_ratchets.static_ratchet, fails on a new duplicated block (jscpd
     through npx), unused import or variable, or likely-bug and security finding (ruff)
-    beyond .static-ratchet-baseline.json. The docs ratchet, scripts/docs_ratchet.py, fails when
+    beyond .static-ratchet-baseline.json. The docs ratchet, fleet_ratchets.docs_ratchet, fails when
     the root README.md passes its size budget or README.md and docs/ gain issue references,
-    dated headings or changelog headings beyond .docs-ratchet-baseline.json. The comment ratchet, scripts/comment_ratchet.py, fails
+    dated headings or changelog headings beyond .docs-ratchet-baseline.json. The comment ratchet, fleet_ratchets.comment_ratchet, fails
     when a file gains issue references (#NNN) in its Python, JS, CSS or PowerShell comments
     beyond .comment-ratchet-baseline.json. The conventions ratchet,
-    scripts/conventions_ratchet.py, fails when a Python file gains a spawn without
+    fleet_ratchets.conventions_ratchet, fails when a Python file gains a spawn without
     creationflags (no-window), a hardcoded drive path (no-drive-path) or a blocking
     spawn without timeout= (subprocess-timeout) beyond
     .conventions-ratchet-baseline.json. The runtime write ratchet,
-    scripts/runtime_write_ratchet.py, fails when a Python file gains a write target
+    fleet_ratchets.runtime_write_ratchet, fails when a Python file gains a write target
     that resolves under a code folder beyond .runtime-write-ratchet-baseline.json; a
     new target it cannot resolve is exit 3. The request budget ratchet,
-    scripts/request_budget_ratchet.py, fails when a fixed-rate browser poll that reaches a server,
+    fleet_ratchets.request_budget_ratchet, fails when a fixed-rate browser poll that reaches a server,
     a poll under 2 s, an undeclared fast server loop, a submit to the shared default pool or a web
     app without the timing middleware is new beyond .request-budget-ratchet-baseline.json. The
-    personal data ratchet, scripts/personal_data_ratchet.py, fails when a tracked file's count of
+    personal data ratchet, fleet_ratchets.personal_data_ratchet, fails when a tracked file's count of
     personal-data hits rises above .ratchets/personal-data.json. The start here ratchet,
-    scripts/start_here_ratchet.py, fails when docs/start-here.md or docs/quick-reference.md is
+    fleet_ratchets.start_here_ratchet, fails when docs/start-here.md or docs/quick-reference.md is
     missing or holds template text, or the README does not link the start page. The security
-    ratchet, scripts/security_ratchet.py, fails on a new High scanner finding, or a new finding
+    ratchet, fleet_ratchets.security_ratchet, fails on a new High scanner finding, or a new finding
     in a touched file, beyond .ratchets/security.json. The
     metadata test stage runs every
     content/metadata/test_*.py module by discovery (the dashboard's candidate_status state
@@ -109,32 +109,37 @@ if (-not (Test-Path $py)) {
 }
 
 $stages = @(
-    @{ Name = "structure ratchet";   Script = "scripts/structure_ratchet.py" },
-    @{ Name = "instruction ratchet"; Script = "scripts/instruction_ratchet.py" },
-    @{ Name = "doc refs ratchet";    Script = "scripts/doc_refs_ratchet.py" },
-    @{ Name = "dead code ratchet";   Script = "scripts/dead_code_ratchet.py" },
-    @{ Name = "static ratchet";      Script = "scripts/static_ratchet.py" },
-    @{ Name = "docs ratchet";        Script = "scripts/docs_ratchet.py" },
-    @{ Name = "comment ratchet";     Script = "scripts/comment_ratchet.py" },
-    @{ Name = "conventions ratchet"; Script = "scripts/conventions_ratchet.py" },
-    @{ Name = "runtime write ratchet"; Script = "scripts/runtime_write_ratchet.py" },
-    @{ Name = "request budget ratchet"; Script = "scripts/request_budget_ratchet.py" },
-    @{ Name = "glossary ratchet"; Script = "scripts/glossary_ratchet.py" },
-    @{ Name = "personal data ratchet"; Script = "scripts/personal_data_ratchet.py" },
-    @{ Name = "start here ratchet"; Script = "scripts/start_here_ratchet.py" },
-    @{ Name = "security ratchet"; Script = "scripts/security_ratchet.py" },
+    @{ Name = "structure ratchet";   Script = "fleet_ratchets.structure_ratchet" },
+    @{ Name = "instruction ratchet"; Script = "fleet_ratchets.instruction_ratchet" },
+    @{ Name = "doc refs ratchet";    Script = "fleet_ratchets.doc_refs_ratchet" },
+    @{ Name = "dead code ratchet";   Script = "fleet_ratchets.dead_code_ratchet" },
+    @{ Name = "static ratchet";      Script = "fleet_ratchets.static_ratchet" },
+    @{ Name = "docs ratchet";        Script = "fleet_ratchets.docs_ratchet" },
+    @{ Name = "comment ratchet";     Script = "fleet_ratchets.comment_ratchet" },
+    @{ Name = "conventions ratchet"; Script = "fleet_ratchets.conventions_ratchet" },
+    @{ Name = "runtime write ratchet"; Script = "fleet_ratchets.runtime_write_ratchet" },
+    @{ Name = "request budget ratchet"; Script = "fleet_ratchets.request_budget_ratchet" },
+    @{ Name = "glossary ratchet"; Script = "fleet_ratchets.glossary_ratchet" },
+    @{ Name = "personal data ratchet"; Script = "fleet_ratchets.personal_data_ratchet" },
+    @{ Name = "start here ratchet"; Script = "fleet_ratchets.start_here_ratchet" },
+    @{ Name = "security ratchet"; Script = "fleet_ratchets.security_ratchet" },
     @{ Name = "gate verdict test";   Script = "scripts/test_gate_result.py" }
 )
 
 foreach ($stage in $stages) {
     $script = $stage.Script
-    Invoke-Stage $stage.Name { & $py $script }
+    # A ratchet is a package module; the verdict test is a script of this repo.
+    if ($script -like "*.py") {
+        Invoke-Stage $stage.Name { & $py $script }
+    } else {
+        Invoke-Stage $stage.Name { & $py -m $script }
+    }
 }
 
 # The metadata modules import their siblings by bare name, so discovery runs from content/metadata/.
 # $LASTEXITCODE is read before Pop-Location so the unittest exit code is what Invoke-Stage sees.
 $snapshot = Join-Path ([System.IO.Path]::GetTempPath()) ("runtime-write-" + [guid]::NewGuid().ToString("N") + ".json")
-Invoke-Stage "runtime write snapshot" { & $py scripts/runtime_write_ratchet.py --snapshot $snapshot }
+Invoke-Stage "runtime write snapshot" { & $py -m fleet_ratchets.runtime_write_ratchet --snapshot $snapshot }
 $env:PYTHONDONTWRITEBYTECODE = "1"
 $pyAbs = (Resolve-Path $py).Path
 Invoke-Stage "metadata unit tests" {
@@ -146,7 +151,7 @@ Invoke-Stage "metadata unit tests" {
     }
 }
 Remove-Item Env:PYTHONDONTWRITEBYTECODE
-Invoke-Stage "runtime write probe" { & $py scripts/runtime_write_ratchet.py --probe $snapshot }
+Invoke-Stage "runtime write probe" { & $py -m fleet_ratchets.runtime_write_ratchet --probe $snapshot }
 Remove-Item $snapshot -ErrorAction SilentlyContinue
 
 Invoke-Stage "exercise validation" { & $py scripts/validate_exercises.py }
