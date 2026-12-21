@@ -109,26 +109,26 @@ if (-not (Test-Path $py)) {
 }
 
 $stages = @(
-    @{ Name = "structure ratchet";   Script = -m fleet_ratchets.structure_ratchet },
-    @{ Name = "instruction ratchet"; Script = -m fleet_ratchets.instruction_ratchet },
-    @{ Name = "doc refs ratchet";    Script = -m fleet_ratchets.doc_refs_ratchet },
-    @{ Name = "dead code ratchet";   Script = -m fleet_ratchets.dead_code_ratchet },
-    @{ Name = "static ratchet";      Script = -m fleet_ratchets.static_ratchet },
-    @{ Name = "docs ratchet";        Script = -m fleet_ratchets.docs_ratchet },
-    @{ Name = "comment ratchet";     Script = -m fleet_ratchets.comment_ratchet },
-    @{ Name = "conventions ratchet"; Script = -m fleet_ratchets.conventions_ratchet },
-    @{ Name = "runtime write ratchet"; Script = -m fleet_ratchets.runtime_write_ratchet },
-    @{ Name = "request budget ratchet"; Script = -m fleet_ratchets.request_budget_ratchet },
-    @{ Name = "glossary ratchet"; Script = -m fleet_ratchets.glossary_ratchet },
-    @{ Name = "personal data ratchet"; Script = -m fleet_ratchets.personal_data_ratchet },
-    @{ Name = "start here ratchet"; Script = -m fleet_ratchets.start_here_ratchet },
-    @{ Name = "security ratchet"; Script = -m fleet_ratchets.security_ratchet },
+    @{ Name = "structure ratchet";   Script = "fleet_ratchets.structure_ratchet" },
+    @{ Name = "instruction ratchet"; Script = "fleet_ratchets.instruction_ratchet" },
+    @{ Name = "doc refs ratchet";    Script = "fleet_ratchets.doc_refs_ratchet" },
+    @{ Name = "dead code ratchet";   Script = "fleet_ratchets.dead_code_ratchet" },
+    @{ Name = "static ratchet";      Script = "fleet_ratchets.static_ratchet" },
+    @{ Name = "docs ratchet";        Script = "fleet_ratchets.docs_ratchet" },
+    @{ Name = "comment ratchet";     Script = "fleet_ratchets.comment_ratchet" },
+    @{ Name = "conventions ratchet"; Script = "fleet_ratchets.conventions_ratchet" },
+    @{ Name = "runtime write ratchet"; Script = "fleet_ratchets.runtime_write_ratchet" },
+    @{ Name = "request budget ratchet"; Script = "fleet_ratchets.request_budget_ratchet" },
+    @{ Name = "glossary ratchet"; Script = "fleet_ratchets.glossary_ratchet" },
+    @{ Name = "personal data ratchet"; Script = "fleet_ratchets.personal_data_ratchet" },
+    @{ Name = "start here ratchet"; Script = "fleet_ratchets.start_here_ratchet" },
+    @{ Name = "security ratchet"; Script = "fleet_ratchets.security_ratchet" },
     @{ Name = "gate verdict test";   Script = "scripts/test_gate_result.py" }
 )
 
 foreach ($stage in $stages) {
     $script = $stage.Script
-    Invoke-Stage $stage.Name { & $py $script }
+    Invoke-Stage $stage.Name { & $py -m $script }
 }
 
 # The metadata modules import their siblings by bare name, so discovery runs from content/metadata/.
