@@ -128,7 +128,12 @@ $stages = @(
 
 foreach ($stage in $stages) {
     $script = $stage.Script
-    Invoke-Stage $stage.Name { & $py -m $script }
+    # A ratchet is a package module; the verdict test is a script of this repo.
+    if ($script -like "*.py") {
+        Invoke-Stage $stage.Name { & $py $script }
+    } else {
+        Invoke-Stage $stage.Name { & $py -m $script }
+    }
 }
 
 # The metadata modules import their siblings by bare name, so discovery runs from content/metadata/.
