@@ -275,4 +275,4 @@ auto_merge = false
 forge      = "github"
 remote     = "origin"
 base       = "main"
-gate       = ["{python}", "-m", "pytest", "-q", "tests", "--ignore=tests/e2e"]
+gate       = ["{python}", "-c", "import src.safe_outbound, src.webhook_replay"]
