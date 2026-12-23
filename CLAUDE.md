@@ -28,20 +28,20 @@ See `README.md` for setup, layout, and usage.
 
 After the ratchets and the gate-verdict test the gate runs every `content/metadata/test_*.py` module by discovery (`python -m unittest discover` from `content/metadata/`, which covers the `candidate_status` state-machine proof), then `scripts/validate_exercises.py`, which runs every exercise's `exercise_setup_data.py` then `exercise_solution.py` and fails on any non-zero exit. It writes the generated `content/exercises/*/data/` (untracked) and needs the packages in `requirements.txt`; the CDN-backed outputs are produced but not opened, so their network need is not tested.
 
-- `[static_ratchet]`: `docs/static-ratchet.md`.
-- `[comment_ratchet]`: `docs/comment-ratchet.md`.
-- `[docs_ratchet]`: `docs/docs-ratchet.md`.
-- `[structure_ratchet]`: `docs/structure-ratchet.md`. `content/exercises/**` is excluded (solutions are teaching material, written long on purpose); shape `static-site` with the workshop folders under `content/`. Where code goes: `docs/layout.md`.
-- `[instruction_ratchet]`: `docs/instruction-ratchet.md`.
-- `[doc_refs_ratchet]`: `docs/doc-refs-ratchet.md`.
-- `[dead_code_ratchet]`: `docs/dead-code-ratchet.md`.
-- `[conventions_ratchet]`: `docs/conventions-ratchet.md`.
-- `[runtime_write_ratchet]`: `docs/runtime-write-ratchet.md`. The exercises' setup and solution scripts and the demo's mock-data generator write beside their code by design (the gitignored `data/` folders), each call carrying a reasoned `# runtime-write-exempt:` marker.
-- `[request_budget_ratchet]`: `docs/request-budget-ratchet.md`. It scans `content/` for browser code and `scripts/` plus `content/` for Python; the repo serves no HTTP, so `scan-per-request` is off.
-- `[personal_data_ratchet]`: `docs/personal-data-ratchet.md`. `LICENSE` is excluded.
-- `[start_here_ratchet]`: `docs/start-here-ratchet.md`. The pages it checks are `docs/start-here.md` and `docs/quick-reference.md`.
-- `[glossary_ratchet]`: `docs/glossary-ratchet.md`.
-- `[security_ratchet]`: `docs/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
+- `[static_ratchet]`: `docs/ratchets/code/static-ratchet.md`.
+- `[comment_ratchet]`: `docs/ratchets/code/comment-ratchet.md`.
+- `[docs_ratchet]`: `docs/ratchets/writing/docs-ratchet.md`.
+- `[structure_ratchet]`: `docs/ratchets/code/structure-ratchet.md`. `content/exercises/**` is excluded (solutions are teaching material, written long on purpose); shape `static-site` with the workshop folders under `content/`. Where code goes: `docs/layout.md`.
+- `[instruction_ratchet]`: `docs/ratchets/writing/instruction-ratchet.md`.
+- `[doc_refs_ratchet]`: `docs/ratchets/writing/doc-refs-ratchet.md`.
+- `[dead_code_ratchet]`: `docs/ratchets/code/dead-code-ratchet.md`.
+- `[conventions_ratchet]`: `docs/ratchets/code/conventions-ratchet.md`.
+- `[runtime_write_ratchet]`: `docs/ratchets/safety/runtime-write-ratchet.md`. The exercises' setup and solution scripts and the demo's mock-data generator write beside their code by design (the gitignored `data/` folders), each call carrying a reasoned `# runtime-write-exempt:` marker.
+- `[request_budget_ratchet]`: `docs/ratchets/web/request-budget-ratchet.md`. It scans `content/` for browser code and `scripts/` plus `content/` for Python; the repo serves no HTTP, so `scan-per-request` is off.
+- `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`. `LICENSE` is excluded.
+- `[start_here_ratchet]`: `docs/ratchets/writing/start-here-ratchet.md`. The pages it checks are `docs/start-here.md` and `docs/quick-reference.md`.
+- `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
+- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
 ## UX surface
 - design spec applies: no        # no web app: a workshop slide deck (content/tips/), Streamlit demos and exercises, not a FastAPI + static-PWA UI
 
