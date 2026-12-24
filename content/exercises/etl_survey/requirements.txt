@@ -1,2 +1,2 @@
-pandas
-faker
+pandas>=3.0
+faker>=40.11

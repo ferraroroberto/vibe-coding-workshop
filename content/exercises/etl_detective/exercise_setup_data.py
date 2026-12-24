@@ -59,6 +59,7 @@ def main():
     df = generate_dirty_data()
     
     output_path = os.path.join(BASE_DIR, FILE_NAME)
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     df.to_csv(output_path, index=False)
     
     print(f"Created '{output_path}' with {len(df)} rows.")

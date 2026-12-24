@@ -1,4 +1,4 @@
-pandas
-numpy
-seaborn
-matplotlib
+pandas>=3.0
+numpy>=2.4
+seaborn>=0.13
+matplotlib>=3.11

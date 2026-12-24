@@ -100,6 +100,7 @@ def atomic_write_sheet(full_df: pd.DataFrame, config: dict) -> None:
     with tempfile.NamedTemporaryFile(delete=False, suffix='.xlsx', dir=os.path.dirname(excel_path)) as tmp_file:
         tmp_path = tmp_file.name
     with pd.ExcelWriter(tmp_path, engine='openpyxl') as writer:
+        # security-exempt: the workshop reads this workbook back as its own store, so a cell keeps its exact text
         full_df.to_excel(writer, sheet_name=sheet, index=False)
     os.replace(tmp_path, excel_path)
 

@@ -60,6 +60,7 @@ def create_dummy_data():
     df = pd.DataFrame(data)
     
     output_path = os.path.join(DATA_DIR, "clean_sales_data.csv")
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     df.to_csv(output_path, index=False)
     print(f"File created: {output_path}")
     print(f"Rows: {len(df)}")

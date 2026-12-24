@@ -40,6 +40,7 @@ def setup_data():
     df.loc[10, 'Revenue'] = 10500
     
     # Save to Excel (Plain, no formatting)
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     df.to_excel(OUTPUT_FILE, index=False)
     
     print(f"--> SUCCESS: Created raw data file at: {OUTPUT_FILE}")

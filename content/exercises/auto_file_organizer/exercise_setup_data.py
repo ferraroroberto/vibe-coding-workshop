@@ -47,6 +47,7 @@ def create_environment():
             # Create a simple Excel file
             df = pd.DataFrame({'Data': [random.randint(1, 100) for _ in range(5)]})
             try:
+                # security-exempt: exercise code on made-up data that the exercise itself generates
                 df.to_excel(file_path, index=False)
             except ImportError:
                  # Fallback if openpyxl/pandas generic issue
@@ -57,6 +58,7 @@ def create_environment():
         elif type_ == "csv":
             # Create a simple CSV
             df = pd.DataFrame({'Data': [random.randint(1, 100) for _ in range(5)]})
+            # security-exempt: exercise code on made-up data that the exercise itself generates
             df.to_csv(file_path, index=False)
             
         else:

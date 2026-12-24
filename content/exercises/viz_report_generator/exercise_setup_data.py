@@ -47,6 +47,7 @@ def create_data():
     
     # Save file
     file_path = os.path.join(DATA_DIR, FILE_NAME)
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     df.to_csv(file_path, index=False)
     print(f"Success! Created {FILE_NAME} at {file_path}")
 

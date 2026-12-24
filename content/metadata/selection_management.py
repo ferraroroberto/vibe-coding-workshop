@@ -6,6 +6,7 @@ from excel_io import build_column_id_to_index, update_columns_for_ids
 from filters import apply_filters
 from hierarchy import hierarchy_levels
 from selection_status import CandidateStatus, status_column, status_counts, status_table
+from safe_export import safe_frame
 
 logger = logging.getLogger(__name__)
 
@@ -337,8 +338,8 @@ def export_selection_report(candidates_df):
     # Write to Excel
     output = io.BytesIO()
     with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
-        report_df.to_excel(writer, sheet_name='Candidates', index=False)
-        summary_df.to_excel(writer, sheet_name='Summary', index=False)
+        safe_frame(report_df).to_excel(writer, sheet_name='Candidates', index=False)
+        safe_frame(summary_df).to_excel(writer, sheet_name='Summary', index=False)
     output.seek(0)
     
     st.download_button(

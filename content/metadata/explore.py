@@ -8,6 +8,7 @@ from charts import build_breakdown_pie, collapse_to_other, grey_ramp
 from filters import apply_filters
 from hierarchy import hierarchy_levels
 from selection_status import status_counts, status_table
+from safe_export import safe_frame
 
 # Company/place use a 1% "Other" cutoff; the hierarchy breakdowns use 3% and
 # lower-case their labels.
@@ -171,8 +172,8 @@ def _render_export(df, filters, filtered_df):
         filters_df = pd.DataFrame(filters_summary)
         # Write DataFrame to Excel in memory
         with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
-            filtered_df.to_excel(writer, index=False, sheet_name='FilteredData')
-            filters_df.to_excel(writer, index=False, sheet_name='FiltersApplied')
+            safe_frame(filtered_df).to_excel(writer, index=False, sheet_name='FilteredData')
+            safe_frame(filters_df).to_excel(writer, index=False, sheet_name='FiltersApplied')
         output.seek(0)
         st.download_button(
             label="Download XLS file",

@@ -51,6 +51,7 @@ def render_slideshow_pdf(
         url = f'file:///{abs_html_path}'
         if lang:
             url += f'?lang={lang}'
+        # security-exempt: a slideshow file of this repo, opened from disk
         page.goto(url)
         if wait_networkidle:
             page.wait_for_load_state('networkidle')

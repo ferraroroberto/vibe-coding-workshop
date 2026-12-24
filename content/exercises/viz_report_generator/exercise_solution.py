@@ -42,10 +42,12 @@ def main():
         
         # Sheet 1: Executive Summary
         # startrow=1 leaves a blank line at the top, or 0 starts at top
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         summary_df.to_excel(writer, sheet_name='Executive Summary', index=False)
         
         # Sheet 2: Backing Data
         # float_format="%.2f" forces 2 decimal places in Excel
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         df.to_excel(writer, sheet_name='Backing Data', index=False, float_format="%.2f")
         
     print(f"Success! Report generated at: {OUTPUT_FILE}")

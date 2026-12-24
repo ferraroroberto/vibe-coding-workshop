@@ -56,6 +56,7 @@ def main():
 
     # 5. Export
     output_path = os.path.join(BASE_DIR, OUTPUT_FILE)
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     master_df.to_csv(output_path, index=False)
     print(f"Success! Combined file saved to: {output_path}")
 
