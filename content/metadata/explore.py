@@ -7,8 +7,8 @@ import streamlit as st
 from charts import build_breakdown_pie, collapse_to_other, grey_ramp
 from filters import apply_filters
 from hierarchy import hierarchy_levels
-from selection_status import status_counts, status_table
 from safe_export import safe_frame
+from selection_status import status_counts, status_table
 
 # Company/place use a 1% "Other" cutoff; the hierarchy breakdowns use 3% and
 # lower-case their labels.

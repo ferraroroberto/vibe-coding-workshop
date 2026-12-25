@@ -70,8 +70,7 @@ def render() -> None:
 
         # CSV download
         with col1:
-            # security-exempt: a demo page that hands the visitor's own file back to them
-            csv_bytes = df.to_csv(index=False).encode("utf-8")
+            csv_bytes = df.to_csv(index=False).encode("utf-8")  # security-exempt: the visitor's own file, handed back
             st.download_button(
                 label="Download as CSV",
                 data=csv_bytes,
@@ -95,8 +94,7 @@ def render() -> None:
         # or use openpyxl if available — here we keep it dependency-free)
         with col3:
             buffer = io.BytesIO()
-            # security-exempt: a demo page that hands the visitor's own file back to them
-            df.to_csv(buffer, index=False)
+            df.to_csv(buffer, index=False)  # security-exempt: the visitor's own file, handed back
             st.download_button(
                 label="Download as TXT",
                 data=buffer.getvalue(),

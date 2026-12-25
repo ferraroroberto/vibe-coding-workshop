@@ -5,8 +5,8 @@ import streamlit as st
 from excel_io import build_column_id_to_index, update_columns_for_ids
 from filters import apply_filters
 from hierarchy import hierarchy_levels
-from selection_status import CandidateStatus, status_column, status_counts, status_table
 from safe_export import safe_frame
+from selection_status import CandidateStatus, status_column, status_counts, status_table
 
 logger = logging.getLogger(__name__)
 
