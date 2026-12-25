@@ -136,12 +136,15 @@ def main():
     print("\n[Step 6] Exporting results...")
 
     # CSV — full detail
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     merged_df.to_csv(OUTPUT_CSV, index=False)
     print(f"  CSV saved: {OUTPUT_CSV}")
 
     # Excel — multi-sheet report
     with pd.ExcelWriter(OUTPUT_EXCEL, engine="openpyxl") as writer:
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         merged_df.to_excel(writer, sheet_name="Orders Detail", index=False)
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         summary_df.to_excel(writer, sheet_name="Customer Summary", index=False)
 
     print(f"  Excel saved: {OUTPUT_EXCEL}")

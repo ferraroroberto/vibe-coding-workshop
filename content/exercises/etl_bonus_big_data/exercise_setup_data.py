@@ -34,6 +34,7 @@ MESSAGES = [
 def generate_log_file(filename):
     # runtime-write-exempt: the exercise's gitignored data/ folder is the input participants load, so setup writes it beside the exercise
     with open(filename, 'w', newline='', encoding='utf-8') as f:
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         writer = csv.writer(f)
         writer.writerow(["timestamp", "server_id", "level", "message", "response_ms", "user_id"])
         

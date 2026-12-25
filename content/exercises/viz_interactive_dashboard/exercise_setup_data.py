@@ -112,6 +112,7 @@ def create_dataset():
 
     # Save
     output_path = os.path.join(DATA_DIR, FILE_NAME)
+    # security-exempt: exercise code on made-up data that the exercise itself generates
     df.to_csv(output_path, index=False)
 
     print(f"SUCCESS: Created {output_path}")

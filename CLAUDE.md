@@ -41,7 +41,7 @@ After the ratchets and the gate-verdict test the gate runs every `content/metada
 - `[personal_data_ratchet]`: `docs/ratchets/safety/personal-data-ratchet.md`. `LICENSE` is excluded.
 - `[start_here_ratchet]`: `docs/ratchets/writing/start-here-ratchet.md`. The pages it checks are `docs/start-here.md` and `docs/quick-reference.md`.
 - `[glossary_ratchet]`: `docs/ratchets/writing/glossary-ratchet.md`.
-- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
+- `[security_ratchet]`: `docs/ratchets/safety/security-ratchet.md`. semgrep, pip-audit and gitleaks are isolated tools on `PATH`.
 ## UX surface
 - design spec applies: no        # no web app: a workshop slide deck (content/tips/), Streamlit demos and exercises, not a FastAPI + static-PWA UI
 

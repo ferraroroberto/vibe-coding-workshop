@@ -72,6 +72,7 @@ def write_employees_csv(rows: list[dict]) -> Path:
     path = DATA_DIR / "employees.csv"
     # runtime-write-exempt: the demo's loader reads this gitignored data/mock_data folder, so the generator writes it there
     with open(path, "w", newline="", encoding="utf-8") as f:
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)
@@ -117,6 +118,7 @@ def write_sales_csv(rows: list[dict]) -> Path:
     path = DATA_DIR / "sales.csv"
     # runtime-write-exempt: the demo's loader reads this gitignored data/mock_data folder, so the generator writes it there
     with open(path, "w", newline="", encoding="utf-8") as f:
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         writer = csv.DictWriter(f, fieldnames=rows[0].keys())
         writer.writeheader()
         writer.writerows(rows)

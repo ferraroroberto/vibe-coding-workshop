@@ -64,6 +64,7 @@ def main():
         print(f"Generating {filename}...")
         df = generate_sales_data(q_offset)
         file_path = os.path.join(actual_dir, filename)
+        # security-exempt: exercise code on made-up data that the exercise itself generates
         df.to_excel(file_path, index=False)
         print(f"Saved: {file_path}")
 
