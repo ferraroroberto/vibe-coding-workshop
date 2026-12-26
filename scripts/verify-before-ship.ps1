@@ -4,7 +4,7 @@
     Pre-ship verification gate for vibe-coding-workshop.
 
 .DESCRIPTION
-    The gate is thirteen ratchets, the metadata unit tests and exercise validation. The structure ratchet,
+    The gate is sixteen ratchets, the metadata unit tests and exercise validation. The structure ratchet,
     fleet_ratchets.structure_ratchet, fails when a new file passes 1,000 lines, a new
     function 100 lines or a flat directory 40 modules, and when a baselined
     offender grows past its size in .structure-ratchet-baseline.json. The
@@ -37,7 +37,11 @@
     fleet_ratchets.start_here_ratchet, fails when docs/start-here.md or docs/quick-reference.md is
     missing or holds template text, or the README does not link the start page. The security
     ratchet, fleet_ratchets.security_ratchet, fails on a new High scanner finding, or a new finding
-    in a touched file, beyond .ratchets/security.json. The
+    in a touched file, beyond .ratchets/security.json. The port host
+    ratchet, fleet_ratchets.port_host_ratchet, fails when a script or code file gains a port or
+    host literal beyond .ratchets/port-host.json. The clean tree ratchet,
+    fleet_ratchets.clean_tree_ratchet, fails when the start smoke (scripts/start_smoke.py) writes
+    into the work tree beyond .ratchets/clean-tree.json. The
     metadata test stage runs every
     content/metadata/test_*.py module by discovery (the dashboard's candidate_status state
     machine and its Phase 2 sync), so a new test module is gated with no list to edit.
@@ -123,6 +127,8 @@ $stages = @(
     @{ Name = "personal data ratchet"; Script = "fleet_ratchets.personal_data_ratchet" },
     @{ Name = "start here ratchet"; Script = "fleet_ratchets.start_here_ratchet" },
     @{ Name = "security ratchet"; Script = "fleet_ratchets.security_ratchet" },
+    @{ Name = "port host ratchet"; Script = "fleet_ratchets.port_host_ratchet" },
+    @{ Name = "clean tree ratchet"; Script = "fleet_ratchets.clean_tree_ratchet" },
     @{ Name = "gate verdict test";   Script = "scripts/test_gate_result.py" }
 )
 
