@@ -24,6 +24,9 @@ content/slideshow_ai/assets/news/
 # slide 2 references assets/otters/otters.png and degrades to a hint if absent
 content/slideshow_ai/assets/otters/
 
+# presenter's live poll and quiz links (template: content/live_links.sample.js)
+content/live_links.local.js
+
 # slideshow decks: exported PDFs are build artifacts, regenerated from the HTML
 slideshow*.pdf
 

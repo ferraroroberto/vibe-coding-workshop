@@ -293,6 +293,13 @@ body {
     transform: scale(1.05);
 }
 
+/* A live link with no entry in live_links.local.js */
+.fullscreen-btn[aria-disabled="true"],
+.exercise-action-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 /* Navigation */
 .nav-button {
     position: fixed;

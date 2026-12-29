@@ -28,6 +28,7 @@ The decks and exercises open no port.
 |---|---|---|
 | Exercise input and output files | `content/exercises/*/data/` (untracked) | yes, until deleted; the setup script recreates them |
 | Participant bundle | `live/` (untracked), zipped as `live.zip` | yes; `scripts/copy_data_to_live.py` rebuilds it |
+| Live poll and quiz links | `content/live_links.local.js` (untracked, per machine) | yes; copied from `live_links.sample.js` once |
 | Dashboard settings | `content/metadata/config.json` (untracked, per machine) | yes; copied from `config.sample.json` once |
 | Dashboard data | the files `config.json` points to, outside the repo | yes, owned by the data owner |
 | Exported deck PDFs | `slideshow*.pdf` (untracked) | yes; regenerated from the HTML |

@@ -294,6 +294,8 @@ Watch the first minute of this intro to Python:
 
 ### Reflection Activity
 
+**Before the session:** copy `content/live_links.sample.js` to `content/live_links.local.js` and paste the poll and quiz session links into it (steps in [start-here.md](../../docs/start-here.md)). The decks show a dimmed button for any link left empty.
+
 **Mentimeter Poll:**
 - Question: *"What are you taking away from this session?"*
 - Live word cloud generation

@@ -5,6 +5,7 @@ This is workshop content, not an application: slides, exercises and demos. The d
 ```
 vibe-coding-workshop/
 ├── content/
+│   ├── live_links.sample.js  # template for the gitignored live_links.local.js the decks read their poll and quiz links from
 │   ├── exercises/        # one folder per exercise: bilingual starter, solution, setup-data script, requirements (data/ is generated)
 │   ├── slideshow/        # the workshop deck: slideshow_config.json drives the generated slideshow_data_{en,es}.js; each language is an HTML shell + stylesheet + data script
 │   │   └── assets/       # one image per exercise plus welcome, menu, break and survey images
