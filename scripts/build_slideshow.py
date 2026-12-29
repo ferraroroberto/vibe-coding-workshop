@@ -139,6 +139,7 @@ def apply_ui_strings(html: str, ui: dict) -> str:
         ("Instructions", ui.get("instructions", "Instructions")),
         ("Takeaways", ui.get("takeaways", "Takeaways")),
         ("Go to Survey →", ui.get("go_to_survey", "Go to Survey →")),
+        ("Link not configured", ui.get("link_not_configured", "Link not configured")),
     ]
     for old, new in replacements:
         html = html.replace(old, new)

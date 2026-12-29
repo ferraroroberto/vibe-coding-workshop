@@ -27,6 +27,7 @@ Install and run it in numbered steps, each with a success check: [docs/start-her
 | `content/slideshow/slideshow_es.html` | Spanish shell, derived from the English one by `scripts/build_slideshow.py` |
 | `content/slideshow/slideshow.css` | Hand-edited stylesheet shared by both decks |
 | `content/slideshow/slideshow_data_en.js`, `content/slideshow/slideshow_data_es.js` | Exercise content of each deck, generated from the `exercise_starter.md` files (edit those, not these) |
+| `content/live_links.sample.js` | Template for the gitignored `content/live_links.local.js` holding the live poll and quiz links all decks read; see [docs/start-here.md](docs/start-here.md) |
 | `content/slideshow/assets/` | Images for slideshow (one per exercise + welcome, menu, break, survey, etc.) |
 | `content/slideshow_ai/slideshow_ai.html` | Standalone bilingual keynote "Not Everything Is AI / No Todo Es IA" (ES/EN toggle, `?lang=`); self-contained, edited directly (no config/build) |
 | `content/slideshow_ai/mockups/` | Live bilingual HTML demos linked from the keynote (automation, NLP, ML, transformer; plus the LLM deep-dive: tokenizer, base model, assistant, RLHF). Each has a `How it works?` toggle (`b` key) |

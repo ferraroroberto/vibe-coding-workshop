@@ -41,6 +41,23 @@ The other decks are `content/slideshow/slideshow_es.html` (Spanish), `content/ti
 - **Check:** the browser shows the workshop welcome slide, and the right arrow key moves to the next slide.
 - **If it fails:** the page opens blank or unstyled when the file was moved out of `content/`; the decks load their stylesheet and scripts by relative path, so open them where they are.
 
+### Presenters: set the live links (human)
+
+The poll and quiz buttons read their links from `content/live_links.local.js`, which is gitignored. Copy the template once, then paste each session link between its quotes:
+
+```powershell
+copy content\live_links.sample.js content\live_links.local.js
+```
+
+| Key | Button |
+|------|--------|
+| `workshop_menti` | Menti on the takeaways slide of both workshop decks |
+| `keynote_menti` | Menti on the keynote's opening slide |
+| `keynote_kahoot` | Kahoot on the keynote's quiz slide |
+
+- **Check:** reload the deck; the buttons are no longer dimmed and open your sessions.
+- **If it fails:** a dimmed button means its key is empty, misspelled, or the file is not at `content/live_links.local.js`. Without the file the decks still run, and the browser console notes that the file was not found.
+
 ## 4. Generate the exercise data
 
 `content/exercises/*/data/` is not tracked. Each exercise creates its own input files with its setup script, then the starter or the solution reads them.

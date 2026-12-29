@@ -54,7 +54,8 @@
       "finish_session": "Finalizar Sesión",
       "instructions": "Instrucciones",
       "takeaways": "Conclusiones",
-      "go_to_survey": "Ir a la Encuesta →"
+      "go_to_survey": "Ir a la Encuesta →",
+      "link_not_configured": "Enlace no configurado"
     }
   }
 }
