@@ -294,3 +294,7 @@ enabled   = true
 baseline  = ".ratchets/clean-tree.json"
 smoke     = ["{python}", "scripts/start_smoke.py", "{data_dir}"]
 timeout_s = 90
+
+# The gate stays on the PC: fleet-config's gate routing reads the reason and prints it.
+[ci.remote_gate]
+skip_reason = "its slide images put the tree over the 64 MiB a host accepts"
