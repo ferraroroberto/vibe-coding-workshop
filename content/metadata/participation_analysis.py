@@ -47,7 +47,6 @@ def run(df, filters, config):
         )
         
         logger.info(f"✅ Loaded {len(df_total)} total employees with hierarchy data")
-        
     except FileNotFoundError:
         logger.exception("File not found")
         st.error("❌ File not found. Check the paths in config.json. Details are in the terminal.")
