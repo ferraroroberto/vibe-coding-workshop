@@ -20,7 +20,9 @@ def resolve_employee_and_workcenter_paths(config: dict) -> tuple[str, str]:
     """
     emp_config = config.get('source_path_employees', {})
     wc_config = config.get('source_path_workcenters', {})
+    # security-exempt: both paths come from the operator's own config.json; no page field or URL sets them
     emp_path = os.path.join(emp_config.get('path', ''), emp_config.get('file', ''))
+    # security-exempt: same config.json source as the line above
     wc_path = os.path.join(wc_config.get('path', ''), wc_config.get('file', ''))
     return emp_path, wc_path
 

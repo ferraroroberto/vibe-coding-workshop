@@ -323,6 +323,11 @@ def main():
         // Tooltip
         const tooltip = d3.select("#tooltip");
 
+        // Names come from the CSV, so escape them before they go into HTML
+        function esc(s) {{
+            return String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+        }}
+
         function formatCurrency(v) {{
             if (v >= 1e6) return "$" + (v / 1e6).toFixed(1) + "M";
             if (v >= 1e3) return "$" + (v / 1e3).toFixed(0) + "K";
@@ -331,8 +336,8 @@ def main():
 
         node.on("mouseover", (event, d) => {{
             tooltip.style("opacity", 1)
-                .html(`<div class="tt-type">${{d.type}}</div>
-                       <div class="tt-label">${{d.label}}</div>
+                .html(`<div class="tt-type">${{esc(d.type)}}</div>
+                       <div class="tt-label">${{esc(d.label)}}</div>
                        <div>Revenue: ${{formatCurrency(d.revenue)}}</div>
                        <div>Connections: ${{graph.links.filter(l =>
                            (l.source.id || l.source) === d.id ||

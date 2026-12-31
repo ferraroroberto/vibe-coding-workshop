@@ -408,7 +408,10 @@ def main():
         categories.forEach(cat => {{
             const item = document.createElement("div");
             item.className = "legend-item";
-            item.innerHTML = `<div class="legend-swatch" style="background: ${{color(cat.colorIndex)}}"></div>${{cat.name}}`;
+            const swatch = document.createElement("div");
+            swatch.className = "legend-swatch";
+            swatch.style.background = color(cat.colorIndex);
+            item.append(swatch, cat.name);
             legendDiv.appendChild(item);
         }});
 

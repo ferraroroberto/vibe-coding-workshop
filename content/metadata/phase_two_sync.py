@@ -169,9 +169,9 @@ def _load_phase2_source(phase_two_path, source_sheet, source_columns, name_colum
     except FileNotFoundError:
         st.error(f"❌ Phase 2 file not found: {phase_two_path}")
         return None
-    except Exception as e:
-        st.error(f"❌ Error loading Phase 2 file: {e}")
-        logger.error(f"Error loading Phase 2 source: {e}")
+    except Exception:
+        logger.exception("Error loading Phase 2 file")
+        st.error("❌ Error loading Phase 2 file. Details are in the terminal.")
         return None
 
 
@@ -230,6 +230,7 @@ def _render_preview_and_confirmation(df, phase_two_spec, config):
 
     col1, col2 = st.columns([1, 4])
     with col1:
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("✅ Confirm & Sync", type="primary", key="phase2_confirm"):
             with st.spinner("Syncing Phase 2 data..."):
                 df_updated = sync_phase2_data(
@@ -389,11 +390,9 @@ def sync_phase2_data(df_master, matched_records, df_phase2, config):
         logger.info(f"✅ Synced {len(matched_records)} Phase 2 records successfully")
         return df_master
         
-    except Exception as e:
-        st.error(f"❌ Error syncing Phase 2 data: {e}")
-        logger.error(f"Error syncing Phase 2 data: {e}")
-        import traceback
-        st.code(traceback.format_exc())
+    except Exception:
+        logger.exception("Error syncing Phase 2 data")
+        st.error("❌ Error syncing Phase 2 data. Details are in the terminal.")
         return None
 
 

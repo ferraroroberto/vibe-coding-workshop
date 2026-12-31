@@ -18,7 +18,7 @@ Nothing runs in the background; every process starts by hand and stops with the 
 
 | Port | Serves | Notes |
 |---|---|---|
-| 8501 | each Streamlit app | Streamlit's default; a second app started while it is taken moves to the next free port and prints it |
+| 8501 | each Streamlit app | this computer only (`address = "localhost"` in each app's `.streamlit/config.toml`, as the apps have no sign-in); Streamlit's default port; a second app started while it is taken moves to the next free port and prints it |
 
 The decks and exercises open no port.
 

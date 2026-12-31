@@ -158,6 +158,7 @@ def _render_skill_distribution(filtered_df):
 def _render_export(df, filters, filtered_df):
     """Export the filtered result (plus a summary of the applied filters) to XLS."""
     output = io.BytesIO()
+    # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
     if st.button("Export filtered result to XLS", key="explore_export"):
         # Build filters summary from filters dict
         filters_summary = []

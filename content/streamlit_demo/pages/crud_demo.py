@@ -93,6 +93,7 @@ def _render_update(df: pd.DataFrame) -> None:
         hide_index=True,
         key="crud_editor",
     )
+    # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
     if st.button("Save Changes", key="crud_save"):
         st.session_state[_STATE_KEY] = edited
         st.success("Changes saved.")
@@ -109,6 +110,7 @@ def _render_delete(df: pd.DataFrame) -> None:
             df["id"].tolist(),
             key="crud_delete_ids",
         )
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("Delete Selected", type="primary", key="crud_delete_btn"):
             if not ids_to_delete:
                 st.warning("Select at least one ID.")
@@ -150,6 +152,7 @@ def render() -> None:
 
     # ==================== Reset ====================
     st.markdown("---")
+    # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
     if st.button("Reset to Original Data", key="crud_reset"):
         st.session_state[_STATE_KEY] = load_employees()
         st.info("Dataset reset to original mock data.")

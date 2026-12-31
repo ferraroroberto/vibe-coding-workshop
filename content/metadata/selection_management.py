@@ -267,6 +267,7 @@ def render_quick_actions(df, candidates_df, config):
     all_ids = candidates_df['id'].tolist()
     
     with col1:
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("🔄 Reset All to Pending", type="secondary", key="reset_all"):
             # Clear both ind_session and ind_waitlist
             df = bulk_update_status(df, all_ids, 'ind_session', 0, config)
@@ -284,6 +285,7 @@ def render_quick_actions(df, candidates_df, config):
             st.rerun()
     
     with col3:
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("📋 Export Selection Report", key="export_report"):
             export_selection_report(candidates_df)
     

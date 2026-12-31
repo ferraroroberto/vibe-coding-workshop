@@ -46,6 +46,7 @@ def render() -> None:
             if st.button("Decrement (-1)", key="state_dec"):
                 st.session_state["demo_counter"] -= 1
         with col3:
+            # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
             if st.button("Reset", key="state_reset"):
                 st.session_state["demo_counter"] = 0
 
@@ -87,6 +88,7 @@ st.metric("Counter", st.session_state["demo_counter"])
             key="notepad_input",
         )
 
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("Save to session state", key="notepad_save"):
             st.session_state["shared_notepad"] = new_text
             st.success("Saved! This value is now readable from any page.")

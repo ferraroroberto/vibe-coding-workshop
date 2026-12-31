@@ -228,6 +228,7 @@
             });
             menuItemsHTML += '</div>';
             
+            // security-exempt: renders this repo's own exercise data script (built from exercise_starter.md); no outside input
             menuSlide.innerHTML = `
                 <div class="content">
                     ${menuItemsHTML}
@@ -247,6 +248,7 @@
                 const titleSlide = document.createElement('div');
                 titleSlide.className = 'slide slide-title';
                 titleSlide.style.backgroundImage = `url('${exercise.image}')`;
+                // security-exempt: renders this repo's own exercise data script (built from exercise_starter.md); no outside input
                 titleSlide.innerHTML = `
                     <div class="content">
                         <div class="exercise-number">${exercise.number}</div>
@@ -260,6 +262,7 @@
                 const contentSlide = document.createElement('div');
                 contentSlide.className = 'slide slide-content';
                 contentSlide.style.backgroundImage = `url('${exercise.image}')`;
+                // security-exempt: renders this repo's own exercise data script (built from exercise_starter.md); no outside input
                 contentSlide.innerHTML = `
                     <div class="timer-container" id="timer-${slideIndex}">
                         <div class="timer-display" id="timer-display-${slideIndex}">00:00</div>
@@ -309,6 +312,7 @@
                 `;
             });
             bonusMenuItemsHTML += '</div>';
+            // security-exempt: renders this repo's own exercise data script (built from exercise_starter.md); no outside input
             bonusMenuSlide.innerHTML = `
                 <div class="content">
                     ${bonusMenuItemsHTML}
@@ -328,6 +332,7 @@
                 const titleSlide = document.createElement('div');
                 titleSlide.className = 'slide slide-title';
                 titleSlide.style.backgroundImage = `url('${exercise.image}')`;
+                // security-exempt: renders this repo's own exercise data script (built from exercise_starter.md); no outside input
                 titleSlide.innerHTML = `
                     <div class="content">
                         <div class="exercise-number">${exercise.number}</div>
@@ -340,6 +345,7 @@
                 const contentSlide = document.createElement('div');
                 contentSlide.className = 'slide slide-content';
                 contentSlide.style.backgroundImage = `url('${exercise.image}')`;
+                // security-exempt: renders this repo's own exercise data script (built from exercise_starter.md); no outside input
                 contentSlide.innerHTML = `
                     <div class="timer-container" id="timer-${slideIndex}">
                         <div class="timer-display" id="timer-display-${slideIndex}">00:00</div>

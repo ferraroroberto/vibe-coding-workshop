@@ -169,6 +169,7 @@ def render_phase2_edit_form(df, selected_row, config):
     # Check for changes and save
     has_changes = check_phase2_changes(selected_row, selected_id, df)
     if has_changes:
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("💾 Save Changes", type="primary", key="p2_save"):
             df = save_phase2_changes(df, selected_row, selected_id, config)
             st.session_state['df'] = df
