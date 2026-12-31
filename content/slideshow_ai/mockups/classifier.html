@@ -169,6 +169,7 @@ function classify() {
         why.textContent = i18n[lang].nothing;
     } else {
         const terms = [...new Set(matched[best])];
+        // security-exempt: only the fixed category names and keywords of this page; typed text is matched, never inserted
         why.innerHTML = `${i18n[lang].because} <b>${cats[best][lang]}</b> ${i18n[lang].becauseMid} <b>${terms.join(', ')}</b>`;
     }
 

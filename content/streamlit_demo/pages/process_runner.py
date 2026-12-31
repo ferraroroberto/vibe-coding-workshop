@@ -71,6 +71,7 @@ def render() -> None:
 
     st.markdown("---")
 
+    # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
     if st.button("Run Process", type="primary", key="proc_run"):
         _simulate_task(steps, fail_pct / 100)
         st.balloons()

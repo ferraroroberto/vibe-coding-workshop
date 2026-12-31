@@ -338,6 +338,7 @@ function render() {
     document.getElementById('en').classList.toggle('on', lang === 'en');
     document.querySelectorAll('[data-i]').forEach(el => {
         const v = i18n[lang][el.dataset.i];
+        // security-exempt: v is a fixed translation string of this page
         if (el.dataset.i === 'rlaif') el.innerHTML = v; else el.textContent = v;
     });
     renderChips();

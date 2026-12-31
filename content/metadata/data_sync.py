@@ -67,9 +67,9 @@ def run(df, filters, config):
             except FileNotFoundError:
                 st.error(f"❌ Source file not found: {source_path}")
                 return
-            except Exception as e:
-                st.error(f"❌ Error loading source file: {e}")
-                logger.error(f"Error loading source: {e}")
+            except Exception:
+                logger.exception("Error loading source file")
+                st.error("❌ Error loading source file. Details are in the terminal.")
                 return
         
         # Compare IDs
@@ -139,6 +139,7 @@ def _render_preview_and_confirmation(df, source_spec, config):
     
     col1, col2 = st.columns([1, 4])
     with col1:
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("✅ Confirm & Sync", type="primary", key="data_sync_confirm"):
             with st.spinner("Syncing data..."):
                 success = sync_data(df, df_new, config, source_columns)
@@ -233,7 +234,7 @@ def sync_data(df_main, df_new, config, source_columns):
         logger.info(f"✅ Synced {len(df_new)} records successfully")
         return True
         
-    except Exception as e:
-        st.error(f"❌ Error syncing data: {e}")
-        logger.error(f"Error syncing data: {e}")
+    except Exception:
+        logger.exception("Error syncing data")
+        st.error("❌ Error syncing data. Details are in the terminal.")
         return False

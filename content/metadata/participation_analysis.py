@@ -47,13 +47,13 @@ def run(df, filters, config):
         )
         
         logger.info(f"✅ Loaded {len(df_total)} total employees with hierarchy data")
-        
-    except FileNotFoundError as e:
-        st.error(f"❌ File not found: {e}")
+    except FileNotFoundError:
+        logger.exception("File not found")
+        st.error("❌ File not found. Check the paths in config.json. Details are in the terminal.")
         return
-    except Exception as e:
-        st.error(f"❌ Error loading files: {e}")
-        logger.error(f"Error loading source files: {e}")
+    except Exception:
+        logger.exception("Error loading files")
+        st.error("❌ Error loading files. Details are in the terminal.")
         return
     
     # Apply filters to survey data (participation). include_na=False drops blank

@@ -102,6 +102,7 @@ def atomic_write_sheet(full_df: pd.DataFrame, config: dict) -> None:
     with pd.ExcelWriter(tmp_path, engine='openpyxl') as writer:
         # security-exempt: the workshop reads this workbook back as its own store, so a cell keeps its exact text
         full_df.to_excel(writer, sheet_name=sheet, index=False)
+    # security-exempt: excel_path comes from the operator's own config.json; no page field or URL sets it
     os.replace(tmp_path, excel_path)
 
 

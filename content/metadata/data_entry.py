@@ -181,6 +181,7 @@ def render_edit_section(df, filtered_df, config, field_config, search_term):
             st.markdown(f"[open link]({url_value})")
 
     # Delete record button
+    # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
     if st.button("Delete Record", type="secondary", key="data_entry_delete"):
         st.session_state['confirm_delete'] = True
     
@@ -188,6 +189,7 @@ def render_edit_section(df, filtered_df, config, field_config, search_term):
         st.error("Are you sure you want to delete this record?")
         col_conf, col_cancel = st.columns(2)
         with col_conf:
+            # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
             if st.button("Confirm Delete", key="data_entry_confirm_delete"):
                 idx = df[df['id'] == selected_id].index[0]
                 df = df.drop(idx).reset_index(drop=True)
@@ -205,6 +207,7 @@ def render_edit_section(df, filtered_df, config, field_config, search_term):
     if not st.session_state.get('confirm_delete'):
         has_changes = check_changes(selected_row, selected_id, field_config)
         if has_changes:
+            # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
             if st.button("Save Changes", key="data_entry_save_changes"):
                 df = save_record_changes(df, selected_row, selected_id, field_config, config)
                 st.session_state['df'] = df

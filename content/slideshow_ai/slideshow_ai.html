@@ -621,7 +621,8 @@
         function applyLiveLinks() {
             slideshow.querySelectorAll('a[data-live-link]').forEach((a) => {
                 const url = (window.LIVE_LINKS || {})[a.dataset.liveLink];
-                if (url) {
+                if (/^https?:\/\//i.test(url || '')) {
+                    // security-exempt: the test above lets only http and https through
                     a.href = url;
                 } else {
                     a.setAttribute('aria-disabled', 'true');

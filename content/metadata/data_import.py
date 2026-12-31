@@ -74,12 +74,13 @@ def run(df, filters, config):
                 st.success(f"✅ Loaded {len(df_emp)} employee records")
                 st.success(f"✅ Loaded {len(df_wc)} work center records")
 
-            except FileNotFoundError as e:
-                st.error(f"❌ File not found: {e}")
+            except FileNotFoundError:
+                logger.exception("File not found")
+                st.error("❌ File not found. Check the paths in config.json. Details are in the terminal.")
                 return
-            except Exception as e:
-                st.error(f"❌ Error loading files: {e}")
-                logger.error(f"Error loading source files: {e}")
+            except Exception:
+                logger.exception("Error loading files")
+                st.error("❌ Error loading files. Details are in the terminal.")
                 return
 
         with st.spinner("Processing data enrichment..."):
@@ -101,11 +102,9 @@ def run(df, filters, config):
 
                 st.success(f"✅ Data enrichment completed!")
 
-            except Exception as e:
-                st.error(f"❌ Error during enrichment: {str(e)}")
-                logger.error(f"Error during enrichment: {e}", exc_info=True)
-                import traceback
-                st.code(traceback.format_exc())
+            except Exception:
+                logger.exception("Error during enrichment")
+                st.error("❌ Error during enrichment. Details are in the terminal.")
                 return
 
     # Display preview and confirmation
@@ -295,6 +294,7 @@ def _render_preview_and_confirmation(config):
 
     col1, col2 = st.columns([1, 4])
     with col1:
+        # security-exempt: single-user local app, served on localhost only (.streamlit/config.toml)
         if st.button("✅ Confirm & Save", type="primary", key="data_import_confirm_save"):
             with st.spinner("Saving enriched data..."):
                 success = save_enriched_data(df_enriched, config)
@@ -359,9 +359,7 @@ def save_enriched_data(df_enriched, config):
         logger.info(f"✅ Saved enriched data successfully")
         return True
 
-    except Exception as e:
-        st.error(f"❌ Error saving data: {e}")
-        logger.error(f"Error saving enriched data: {e}")
-        import traceback
-        st.code(traceback.format_exc())
+    except Exception:
+        logger.exception("Error saving data")
+        st.error("❌ Error saving data. Details are in the terminal.")
         return False

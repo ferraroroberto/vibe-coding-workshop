@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 
 import data_entry
@@ -11,6 +12,8 @@ import phase_two_sync
 import selection_management
 import streamlit as st
 from excel_io import ensure_phase2_columns, load_mapped_dataframe
+
+logger = logging.getLogger(__name__)
 
 # Page Config
 st.set_page_config(page_title="Survey Data Dashboard", layout="wide")
@@ -39,8 +42,9 @@ if 'df' not in st.session_state:
     except FileNotFoundError:
         st.error(f"Excel file not found at {config['excel_path']}. Please check the path in config.json.")
         st.stop()
-    except Exception as e:
-        st.error(f"Error loading Excel file: {e}")
+    except Exception:
+        logger.exception("Error loading Excel file")
+        st.error("Error loading Excel file. Details are in the terminal.")
         st.stop()
 
     df = ensure_phase2_columns(df)
