@@ -37,7 +37,7 @@
         font-size: clamp(1rem, 2.1vw, 1.45rem); background: rgba(255,255,255,0.08);
         border: 1px solid rgba(255,255,255,0.18); transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .tok:hover { transform: translateY(-2px); }
+    @media (hover: hover) and (pointer: fine) { .tok:hover { transform: translateY(-2px); } }
     .tok.sel { outline: 2px solid var(--accent); box-shadow: 0 0 14px rgba(100,181,246,0.5); }
     .read { margin-top: 1.4rem; font-size: 1.08rem; line-height: 1.6; min-height: 3rem; }
     .read b { color: var(--accent-warm); }

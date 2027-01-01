@@ -25,7 +25,7 @@
     .lang-toggle button.on { background: var(--accent); color: #08121f; border-color: var(--accent); }
     .card { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 1.5rem; backdrop-filter: blur(8px); position: relative; }
     .how-btn { margin-left: auto; order: 99; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 18px; padding: 0.45rem 1.05rem; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
-    .how-btn:hover { background: rgba(255,255,255,0.2); }
+    @media (hover: hover) and (pointer: fine) { .how-btn:hover { background: rgba(255,255,255,0.2); } }
     .how-btn.on { background: var(--accent); color: #08121f; border-color: var(--accent); }
     .row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
     .row .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-right: 0.2rem; }
@@ -56,7 +56,7 @@
     .output.spec .cursor { background: var(--accent-green); }
     @keyframes blink { 50% { opacity: 0; } }
     .replay { margin-top: 0.9rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 18px; padding: 0.45rem 1.1rem; cursor: pointer; font-size: 0.88rem; }
-    .replay:hover { background: rgba(255,255,255,0.18); }
+    @media (hover: hover) and (pointer: fine) { .replay:hover { background: rgba(255,255,255,0.18); } }
     .note { margin-top: 1.2rem; font-size: 0.92rem; color: rgba(255,255,255,0.7); }
     .note strong { color: var(--accent-green); }
     /* rank & reward widget */
@@ -64,7 +64,7 @@
     .rank .rsub { font-size: 0.92rem; color: rgba(255,255,255,0.7); margin-bottom: 0.9rem; }
     .cands { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
     .cand { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 0.8rem 0.9rem; cursor: pointer; transition: all 0.18s ease; }
-    .cand:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); }
+    @media (hover: hover) and (pointer: fine) { .cand:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.4); } }
     .cand .clab { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
     .cand .ctxt { white-space: pre-wrap; font-family: 'SF Mono', 'Consolas', monospace; font-size: 0.85rem; line-height: 1.45; max-height: 11rem; overflow-y: auto; color: rgba(255,255,255,0.9); }
     .cand.win { border-color: var(--accent-green); background: rgba(129,199,132,0.12); box-shadow: 0 0 14px rgba(129,199,132,0.25); }
