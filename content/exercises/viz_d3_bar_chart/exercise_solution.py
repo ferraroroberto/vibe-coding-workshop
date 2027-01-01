@@ -145,7 +145,7 @@ def main():
             cursor: pointer;
             transition: background 0.2s;
         }}
-        button:hover {{ background: #00b8e6; }}
+        @media (hover: hover) and (pointer: fine) {{ button:hover {{ background: #00b8e6; }} }}
         .month-label {{
             font-size: 1.5em;
             font-weight: bold;

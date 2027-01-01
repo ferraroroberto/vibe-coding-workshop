@@ -117,9 +117,9 @@
             transition: all 0.25s ease;
             margin-top: 1.2rem;
         }
-        .pill-btn:hover { background: rgba(255,255,255,0.28); transform: scale(1.04); }
+        @media (hover: hover) and (pointer: fine) { .pill-btn:hover { background: rgba(255,255,255,0.28); transform: scale(1.04); } }
         .pill-btn.kahoot { background: var(--accent-warm); color: #1a1a1a; border-color: var(--accent-warm); }
-        .pill-btn.kahoot:hover { background: #ffd454; }
+        @media (hover: hover) and (pointer: fine) { .pill-btn.kahoot:hover { background: #ffd454; } }
         .pill-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
 
         /* Embed drop-zone: where you paste the Mollick image series, a screenshot, etc. */
@@ -188,7 +188,7 @@
             display: flex; align-items: center; justify-content: center;
             transition: all 0.25s ease;
         }
-        .nav-button:hover { background: #fff; transform: translateY(-50%) scale(1.1); }
+        @media (hover: hover) and (pointer: fine) { .nav-button:hover { background: #fff; transform: translateY(-50%) scale(1.1); } }
         .nav-button.prev { left: 20px; }
         .nav-button.next { right: 20px; }
 

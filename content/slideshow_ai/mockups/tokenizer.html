@@ -26,12 +26,12 @@
     .lang-toggle button.on { background: var(--accent); color: #08121f; border-color: var(--accent); }
     .card { background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 1.5rem; backdrop-filter: blur(8px); position: relative; }
     .how-btn { margin-left: auto; order: 99; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 18px; padding: 0.45rem 1.05rem; cursor: pointer; font-weight: 600; font-size: 0.82rem; }
-    .how-btn:hover { background: rgba(255,255,255,0.2); }
+    @media (hover: hover) and (pointer: fine) { .how-btn:hover { background: rgba(255,255,255,0.2); } }
     .how-btn.on { background: var(--accent); color: #08121f; border-color: var(--accent); }
     .row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
     .row .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-right: 0.2rem; }
     .chips button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 18px; padding: 0.45rem 1.05rem; cursor: pointer; font-size: 0.9rem; }
-    .chips button:hover { background: rgba(255,255,255,0.2); }
+    @media (hover: hover) and (pointer: fine) { .chips button:hover { background: rgba(255,255,255,0.2); } }
     textarea {
         width: 100%; min-height: 4.5rem; resize: vertical; color: #fff;
         background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
