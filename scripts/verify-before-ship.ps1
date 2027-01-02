@@ -4,7 +4,7 @@
     Pre-ship verification gate for vibe-coding-workshop.
 
 .DESCRIPTION
-    The gate is sixteen ratchets, the metadata unit tests and exercise validation. The structure ratchet,
+    The gate is seventeen ratchets, the metadata unit tests and exercise validation. The structure ratchet,
     fleet_ratchets.structure_ratchet, fails when a new file passes 1,000 lines, a new
     function 100 lines or a flat directory 40 modules, and when a baselined
     offender grows past its size in .structure-ratchet-baseline.json. The
@@ -28,7 +28,9 @@
     .conventions-ratchet-baseline.json. The runtime write ratchet,
     fleet_ratchets.runtime_write_ratchet, fails when a Python file gains a write target
     that resolves under a code folder beyond .runtime-write-ratchet-baseline.json; a
-    new target it cannot resolve is exit 3. The request budget ratchet,
+    new target it cannot resolve is exit 3. The design lint
+    ratchet, fleet_ratchets.design_lint_ratchet, fails when a Streamlit demo or exercise gains
+    a hard-coded colour or font beyond .ratchets/design-lint.json. The request budget ratchet,
     fleet_ratchets.request_budget_ratchet, fails when a fixed-rate browser poll that reaches a server,
     a poll under 2 s, an undeclared fast server loop, a submit to the shared default pool or a web
     app without the timing middleware is new beyond .request-budget-ratchet-baseline.json. The
@@ -122,6 +124,7 @@ $stages = @(
     @{ Name = "comment ratchet";     Script = "fleet_ratchets.comment_ratchet" },
     @{ Name = "conventions ratchet"; Script = "fleet_ratchets.conventions_ratchet" },
     @{ Name = "runtime write ratchet"; Script = "fleet_ratchets.runtime_write_ratchet" },
+    @{ Name = "design lint ratchet"; Script = "fleet_ratchets.design_lint_ratchet" },
     @{ Name = "request budget ratchet"; Script = "fleet_ratchets.request_budget_ratchet" },
     @{ Name = "glossary ratchet"; Script = "fleet_ratchets.glossary_ratchet" },
     @{ Name = "personal data ratchet"; Script = "fleet_ratchets.personal_data_ratchet" },
