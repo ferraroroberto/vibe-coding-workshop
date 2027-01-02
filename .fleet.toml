@@ -305,3 +305,9 @@ skip_reason = "its slide images put the tree over the 64 MiB a host accepts"
 python       = "3.14"
 requirements = ["requirements.txt"]
 unit         = ["content/metadata", "scripts"]
+
+# The gate holds the colours and fonts this app writes beside its Streamlit theme,
+# in the folders named here, to .ratchets/design-lint.json.
+[design_lint_ratchet]
+enabled   = true
+streamlit = ["content/metadata", "content/streamlit_demo"]
